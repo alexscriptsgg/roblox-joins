@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Join Roblox Server</title>
+  <script>
+    function launch() {
+      const params = new URLSearchParams(location.search);
+      const placeId = params.get("placeId");
+      const jobId = params.get("jobId") || "";
+      if (!placeId) {
+        document.getElementById("msg").innerText = "Missing placeId.";
+        return;
+      }
+      const deep = `roblox://placeId=${placeId}&gameInstanceId=${jobId}`;
+      location.href = deep;
+      setTimeout(() => {
+        location.href = `https://www.roblox.com/games/${placeId}`;
+      }, 1000);
+    }
+    window.addEventListener("load", launch);
+  </script>
+</head>
+<body style="font-family: Arial, sans-serif; padding:1rem;">
+  <h3>Joining Roblox...</h3>
+  <p id="msg">If Roblox doesn't open automatically, tap the button below.</p>
+  <p><a href="#" onclick="launch()">Open Roblox</a></p>
+</body>
+</html>
